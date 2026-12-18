@@ -832,7 +832,7 @@ body.lightbox-open { overflow: hidden; }
   .logo { padding-inline: 12px; }
   .clockbox { min-width: 90px; padding-inline: 10px; }
 }
-@media(max-width:1100px) and (min-width:901px) {
+@media(max-width:1249px) and (min-width:901px) {
   .cockpit-bar { grid-template-columns: auto 1fr; }
   .nav { grid-column: 1 / -1; grid-row: 2; }
   .nav a { padding: 12px 8px; }
@@ -843,4 +843,53 @@ body.lightbox-open { overflow: hidden; }
   #whats-new .intel-card p,
   #modding .intel-card p { font-size: 16px; }
   #multiplayer .download-copy ol { font-size: 16px; }
+}
+
+/* Expanded feature overview and grouped FAQ. */
+.system-card { min-height: 0; overflow-wrap: anywhere; }
+.system-id { margin-bottom: 18px; }
+.system-card h3 { line-height: 1.18; }
+.faq { gap: 26px; }
+.faq-group { display: grid; gap: 8px; min-width: 0; }
+.faq-group h3 {
+  margin: 0 0 4px;
+  font: 700 15px/1.35 "Courier New", Courier, monospace;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: .10em;
+}
+.faq details { overflow-wrap: anywhere; }
+.faq details a, #manual .download-copy p a, #whats-new > p a {
+  color: var(--amber);
+  text-decoration: none;
+  border-bottom: 1px solid var(--amber2);
+}
+.faq details a:hover, #manual .download-copy p a:hover {
+  color: var(--green);
+  border-bottom-color: var(--green2);
+}
+.faq summary:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+.faq details[open] summary { color: var(--green); }
+#status .status-label { gap: 14px; align-items: baseline; }
+#status .status-label b { text-align: right; flex-shrink: 0; }
+#manual .wc-button { margin-top: 12px; }
+@media (max-width: 650px) {
+  .faq { gap: 20px; }
+  .faq-group h3 { font-size: 13px; }
+  #status .status-label { flex-wrap: wrap; gap: 6px; }
+}
+/* Desktop navigation: the logo (left) and the clock (right) are different widths, so the navigation between them sat
+   off the page's centre. From 1250 px the two outer columns are equal (each at least as wide as its own content) and
+   the navigation takes the middle column, so it is centred on the page. */
+@media (min-width: 1250px) {
+  .cockpit-bar { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); }
+  .logo { justify-self: start; }
+  .nav { justify-self: center; }
+  .clockbox { justify-self: end; }
+}
+/* From 1250 to 1649 px the full logo plus the navigation leave no room for equal sides: the logo mark alone is shown
+   so the sides stay equal. Below 1250 px the navigation has its own row (centred, full width). */
+@media (min-width: 1250px) and (max-width: 1649px) {
+  .logo-copy { display: none; }
+  .logo { padding-inline: 12px; }
 }
